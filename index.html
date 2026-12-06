@@ -8,6 +8,49 @@
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 
 <style>
+  body {
+  background-image: radial-gradient(
+    ellipse at top, #30200d, #090909 65%
+  );
+}
+
+.card {
+  transition: transform .3s, box-shadow .3s;
+  box-shadow: 0 5px 20px #0008;
+}
+
+.card:active {
+  transform: scale(.96);
+}
+
+.card:has(.Legendary) {
+  border: 2px solid #ffd36b;
+  box-shadow: 0 0 18px #e8bc6844;
+}
+
+.card:has(.Epic) {
+  border-color: #bc8cff;
+  box-shadow: 0 0 15px #bc8cff33;
+}
+
+.card:has(.Rare) {
+  border-color: #65baff;
+  box-shadow: 0 0 12px #65baff33;
+}
+
+@keyframes goldGlow {
+  0%, 100% { filter: drop-shadow(0 0 5px #e8bc68); }
+  50% { filter: drop-shadow(0 0 20px #e8bc68); }
+}
+
+.logo {
+  animation: goldGlow 3s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .logo { animation: none; }
+  .card { transition: none; }
+}
 :root {
   --gold:#e8bc68;
   --bg:#090909;
