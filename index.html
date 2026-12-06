@@ -8,79 +8,57 @@
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 
 <style>
-  body {
-  background-image: radial-gradient(
-    ellipse at top, #30200d, #090909 65%
-  );
-}
-
-.card {
-  transition: transform .3s, box-shadow .3s;
-  box-shadow: 0 5px 20px #0008;
-}
-
-.card:active {
-  transform: scale(.96);
-}
-
-.card:has(.Legendary) {
-  border: 2px solid #ffd36b;
-  box-shadow: 0 0 18px #e8bc6844;
-}
-
-.card:has(.Epic) {
-  border-color: #bc8cff;
-  box-shadow: 0 0 15px #bc8cff33;
-}
-
-.card:has(.Rare) {
-  border-color: #65baff;
-  box-shadow: 0 0 12px #65baff33;
-}
-
-@keyframes goldGlow {
-  0%, 100% { filter: drop-shadow(0 0 5px #e8bc68); }
-  50% { filter: drop-shadow(0 0 20px #e8bc68); }
-}
-
-.logo {
-  animation: goldGlow 3s infinite;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .logo { animation: none; }
-  .card { transition: none; }
-}
 :root {
   --gold:#e8bc68;
   --bg:#090909;
   --panel:#181818;
   --muted:#aaa;
 }
-* {box-sizing:border-box}
+
+* {
+  box-sizing:border-box;
+}
+
 body {
   margin:0;
-  background:var(--bg);
+  background:radial-gradient(ellipse at top,#30200d,#090909 65%);
   color:white;
   font-family:Arial,sans-serif;
+  padding-bottom:110px;
 }
+
 header {
   text-align:center;
   padding:35px 15px;
   background:linear-gradient(135deg,#080808,#33230c);
   border-bottom:1px solid #b88a32;
 }
+
 .logo {
   font-size:55px;
+  animation:goldGlow 3s infinite;
 }
+
+@keyframes goldGlow {
+  0%,100% {
+    filter:drop-shadow(0 0 5px #e8bc68);
+  }
+  50% {
+    filter:drop-shadow(0 0 20px #e8bc68);
+  }
+}
+
 h1 {
   color:var(--gold);
   font-size:30px;
   margin:10px 0;
+  letter-spacing:2px;
 }
+
 .subtitle {
   color:#c9a65b;
 }
+
 .badge {
   display:inline-block;
   border:1px solid #cba34e;
@@ -89,31 +67,54 @@ h1 {
   color:var(--gold);
   font-size:12px;
 }
+
+.version {
+  font-size:10px;
+  color:#a68b55;
+  letter-spacing:3px;
+}
+
+.featured {
+  text-align:center;
+  padding:20px;
+}
+
+.featured img {
+  width:100%;
+  max-width:400px;
+  border-radius:20px;
+  border:2px solid var(--gold);
+  box-shadow:0 0 25px #e8bc6833;
+}
+
+.featured h2 {
+  color:var(--gold);
+}
+
 .stats {
   display:flex;
   justify-content:space-around;
   padding:20px 5px;
   background:#111;
+  border-top:1px solid #333;
   border-bottom:1px solid #333;
 }
+
 .stat {
   text-align:center;
 }
+
 .stat strong {
   display:block;
   color:var(--gold);
   font-size:20px;
 }
+
 .stat span {
   color:#999;
   font-size:11px;
 }
-.tabs {
-  display:flex;
-  justify-content:center;
-  gap:8px;
-  padding:15px;
-}
+
 button {
   background:#231b0e;
   color:var(--gold);
@@ -122,19 +123,28 @@ button {
   border-radius:12px;
   cursor:pointer;
 }
+
 button.active {
   background:var(--gold);
   color:#000;
 }
+
+button:disabled {
+  opacity:.5;
+  cursor:not-allowed;
+}
+
 .filters {
   display:flex;
   gap:8px;
-  padding:10px 15px;
+  padding:15px;
   overflow-x:auto;
 }
+
 .filters button {
   white-space:nowrap;
 }
+
 .grid {
   display:grid;
   grid-template-columns:repeat(2,minmax(0,1fr));
@@ -143,54 +153,93 @@ button.active {
   max-width:900px;
   margin:auto;
 }
+
 .card {
-  background:var(--panel);
+  background:linear-gradient(145deg,#222,#101010);
   border:1px solid #6b5127;
-  border-radius:15px;
+  border-radius:16px;
   overflow:hidden;
   text-align:center;
   cursor:pointer;
+  transition:transform .3s,box-shadow .3s;
+  box-shadow:0 5px 20px #0008;
 }
+
+.card:active {
+  transform:scale(.96);
+}
+
+.card.Legendary {
+  border:2px solid #ffd36b;
+  box-shadow:0 0 18px #e8bc6844;
+}
+
+.card.Epic {
+  border-color:#bc8cff;
+  box-shadow:0 0 15px #bc8cff33;
+}
+
+.card.Rare {
+  border-color:#65baff;
+  box-shadow:0 0 12px #65baff33;
+}
+
 .art {
-  height:155px;
+  aspect-ratio:1/1;
   display:flex;
   align-items:center;
   justify-content:center;
   font-size:70px;
+  overflow:hidden;
   background:radial-gradient(circle,#65451d,#111);
 }
+
+.art img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
 .card h3 {
   color:var(--gold);
   font-size:15px;
   margin:12px 5px 5px;
 }
+
 .card p {
   font-size:12px;
   color:#aaa;
 }
+
 .rarity {
   font-size:12px;
   font-weight:bold;
 }
-.Legendary {color:#ffd36b}
-.Epic {color:#bc8cff}
-.Rare {color:#65baff}
-.Common {color:#aaa}
+
+.rarity.Legendary {color:#ffd36b}
+.rarity.Epic {color:#bc8cff}
+.rarity.Rare {color:#65baff}
+.rarity.Common {color:#aaa}
+
 .price {
   color:var(--gold)!important;
   font-weight:bold;
   font-size:16px!important;
 }
+
 .card button {
   margin-bottom:12px;
 }
+
 section {
   max-width:900px;
   margin:auto;
 }
+
 .hidden {
   display:none!important;
 }
+
 .panel {
   margin:15px;
   padding:25px;
@@ -199,12 +248,14 @@ section {
   border-radius:16px;
   text-align:center;
 }
+
 footer {
   text-align:center;
   padding:30px 15px;
   color:#b9a27b;
   font-size:12px;
 }
+
 .modal {
   position:fixed;
   inset:0;
@@ -215,33 +266,72 @@ footer {
   justify-content:center;
   padding:20px;
 }
+
 .modal-box {
   background:#181818;
   border:1px solid var(--gold);
   border-radius:20px;
-  padding:25px;
+  padding:20px;
   text-align:center;
   width:100%;
   max-width:400px;
-  max-height:90vh;
+  max-height:85vh;
   overflow:auto;
 }
+
 .modal-art {
   font-size:100px;
-  padding:25px;
+  padding:10px;
   background:radial-gradient(circle,#65451d,#111);
   border-radius:15px;
+  overflow:hidden;
 }
+
+.modal-art img {
+  width:100%;
+  display:block;
+  border-radius:12px;
+}
+
 .close {
-  float:right;
+  display:block;
+  margin-left:auto;
+  margin-bottom:8px;
   font-size:22px;
   background:none;
   border:none;
 }
+
 .notice {
   color:#aaa;
   font-size:12px;
   line-height:1.8;
+}
+
+.bottom-nav {
+  position:fixed;
+  bottom:0;
+  left:0;
+  right:0;
+  display:flex;
+  justify-content:space-around;
+  gap:8px;
+  padding:12px 10px;
+  padding-bottom:calc(12px + env(safe-area-inset-bottom));
+  background:#101010f5;
+  border-top:1px solid #98732d;
+  backdrop-filter:blur(15px);
+  z-index:50;
+}
+
+.bottom-nav button {
+  flex:1;
+  font-size:12px;
+}
+
+@media (prefers-reduced-motion:reduce) {
+  .logo {animation:none}
+  .card {transition:none}
 }
 </style>
 </head>
@@ -254,21 +344,23 @@ footer {
   <h1>ALPHA LEGENDS</h1>
   <p class="subtitle">Born Rare. Made Legendary.</p>
   <p>25 Exclusive Digital Collectibles</p>
+  <p class="version">VERSION 2.1</p>
   <button onclick="walletInfo()">🔗 Connect Wallet</button>
 </header>
-  
-<div style="text-align:center; padding:20px;">
+
+<div class="featured">
   <img src="Dragon001.png"
        alt="Alpha Legends Dragon #001"
-       style="width:100%; max-width:400px; border-radius:20px; border:2px solid #e8bc68;">
-
-  <h2 style="color:#e8bc68;">🐉 Dragon #001</h2>
+       onclick="openNFT(1)">
+  <h2>🐉 Dragon #001</h2>
   <p>ALPHA LEGENDS — Legendary Dragon</p>
+  <button onclick="openNFT(1)">View Legendary</button>
 </div>
+
 <div class="stats">
   <div class="stat">
     <strong>25</strong>
-    <span>Total Supply</span>
+    <span>Planned Supply</span>
   </div>
   <div class="stat">
     <strong>4</strong>
@@ -276,18 +368,8 @@ footer {
   </div>
   <div class="stat">
     <strong>TON</strong>
-    <span>Blockchain</span>
+    <span>Planned Chain</span>
   </div>
-</div>
-
-<div class="tabs">
-  <button id="collectionTab" class="active"
-    onclick="showTab('collection')">
-    💎 Collection
-  </button>
-  <button id="myTab" onclick="showTab('my')">
-    👤 My NFTs
-  </button>
 </div>
 
 <section id="collectionSection">
@@ -298,6 +380,7 @@ footer {
     <button onclick="filterNFT('Rare',this)">Rare</button>
     <button onclick="filterNFT('Common',this)">Common</button>
   </div>
+
   <div class="grid" id="gallery"></div>
 </section>
 
@@ -328,6 +411,21 @@ footer {
     <button disabled>🛒 Coming Soon</button>
   </div>
 </div>
+
+<nav class="bottom-nav">
+  <button id="collectionTab" class="active"
+    onclick="showTab('collection')">
+    💎 Collection
+  </button>
+
+  <button id="myTab" onclick="showTab('my')">
+    👤 My NFTs
+  </button>
+
+  <button onclick="walletInfo()">
+    🔗 Wallet
+  </button>
+</nav>
 
 <footer>
   <p>👑 ALPHA LEGENDS NFT</p>
@@ -365,13 +463,36 @@ const items = [
 ["Shadow Reaper","💀","Common",2]
 ];
 
+const images = {
+  1:"Dragon001.png"
+};
+
 const nfts = items.map((item,index)=>({
   id:index+1,
   name:item[0],
   icon:item[1],
   rarity:item[2],
-  price:item[3]
+  price:item[3],
+  image:images[index+1]||null
 }));
+
+function setArt(element,n) {
+  element.textContent="";
+
+  if(n.image) {
+    const img=document.createElement("img");
+    img.src=n.image;
+    img.alt=n.name;
+
+    img.onerror=()=>{
+      element.textContent=n.icon;
+    };
+
+    element.appendChild(img);
+  } else {
+    element.textContent=n.icon;
+  }
+}
 
 function renderNFT(type="All") {
   const gallery=document.getElementById("gallery");
@@ -380,10 +501,10 @@ function renderNFT(type="All") {
   nfts.filter(n=>type==="All"||n.rarity===type)
   .forEach(n=>{
     const card=document.createElement("div");
-    card.className="card";
+    card.className="card "+n.rarity;
 
     card.innerHTML=`
-      <div class="art">${n.icon}</div>
+      <div class="art"></div>
       <h3>${n.name}</h3>
       <p>ALPHA LEGENDS #${String(n.id).padStart(3,"0")}</p>
       <p class="rarity ${n.rarity}">✦ ${n.rarity}</p>
@@ -391,6 +512,8 @@ function renderNFT(type="All") {
       <p>Preview Price</p>
       <button>View Details</button>
     `;
+
+    setArt(card.querySelector(".art"),n);
 
     card.onclick=()=>openNFT(n.id);
     gallery.appendChild(card);
@@ -417,14 +540,22 @@ function showTab(tab) {
 
   document.getElementById("myTab")
   .classList.toggle("active",tab==="my");
+
+  const section=document.getElementById(
+    tab==="collection"?"collectionSection":"mySection"
+  );
+
+  section.scrollIntoView({block:"start"});
 }
 
 function openNFT(id) {
   const n=nfts.find(item=>item.id===id);
   if(!n)return;
 
-  document.getElementById("modalArt").textContent=n.icon;
+  setArt(document.getElementById("modalArt"),n);
+
   document.getElementById("modalName").textContent=n.name;
+
   document.getElementById("modalNumber").textContent=
     "ALPHA LEGENDS #"+String(n.id).padStart(3,"0");
 
@@ -436,11 +567,18 @@ function openNFT(id) {
     n.price+" TON (Preview)";
 
   document.getElementById("modal").classList.remove("hidden");
+  document.body.style.overflow="hidden";
 }
 
 function closeModal() {
   document.getElementById("modal").classList.add("hidden");
+  document.body.style.overflow="";
 }
+
+document.getElementById("modal")
+.addEventListener("click",event=>{
+  if(event.target.id==="modal")closeModal();
+});
 
 function walletInfo() {
   alert(
